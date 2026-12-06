@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Mimi, With Love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ffabc5;--soft:#ffdce7;--deep:#13050e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:radial-gradient(ellipse at 50% 0,#2a0b1e,var(--deep) 60%);background-attachment:fixed;color:#fff;font-family:'Poppins',sans-serif;overflow-x:hidden}
+body.lock{overflow:hidden}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;animation:tw 3s infinite alternate}
+@keyframes tw{from{opacity:.1;transform:scale(.7)}to{opacity:.9;transform:scale(1.4)}}
+section{min-height:100vh;padding:110px 22px 80px;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+section.active{display:flex;animation:fi 1.1s ease}
+@keyframes fi{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;color:var(--pink);font-weight:400}
+h1{font-size:clamp(48px,10vw,90px);line-height:1.05}
+h2{font-size:clamp(34px,6vw,54px);margin-bottom:18px}
+h3{font-size:28px;margin-bottom:8px}
+p{font-size:15px;line-height:2;font-weight:300;max-width:660px}
+.sub{text-transform:uppercase;color:#d9a1b7;font-size:10px;letter-spacing:5px;margin-bottom:18px}
+.glow{text-shadow:0 0 20px #ff80ae,0 0 45px #b3295e}
+.small{color:#d7a3b7;font-style:italic;margin:18px}
+button{cursor:pointer;font-family:inherit}
+.btn{border:1px solid var(--pink);color:#fff;background:linear-gradient(135deg,#a63861,#56162f);border-radius:40px;padding:15px 30px;margin:22px 8px;letter-spacing:1px;font-size:12px;transition:.3s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 0 30px #ff8eb755}
+.card{background:linear-gradient(145deg,#53162f99,#230b19dd);border:1px solid #ffabc544;padding:34px;border-radius:22px;max-width:700px;width:100%;margin:22px auto;backdrop-filter:blur(12px)}
+.hidden{display:none!important}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;background:#13050eee;backdrop-filter:blur(15px);padding:calc(14px + env(safe-area-inset-top,0px)) 10px 12px;display:flex;gap:16px;overflow-x:auto;justify-content:center;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{color:#ffd6e3;background:none;border:none;font-size:10px;letter-spacing:1px;white-space:nowrap}
+nav button:hover{color:#ff8eb5}
+.heart{font-size:64px;animation:hb 1.5s infinite;filter:drop-shadow(0 0 20px #ff75a5)}
+@keyframes hb{50%{transform:scale(1.15)}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1.2s,transform 1.2s}
+.rv.in{opacity:1;transform:none}
+/* gate */
+#gate{position:fixed;inset:0;z-index:50;background:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;transition:opacity 1.5s}
+#gate.off{opacity:0;pointer-events:none}
+/* timeline */
+.timeline{max-width:650px;width:100%;margin:30px auto;text-align:left;position:relative}
+.timeline:before{content:"";position:absolute;left:10px;top:0;bottom:0;width:1px;background:linear-gradient(#e778a0,transparent)}
+.event{position:relative;padding:0 0 42px 42px}
+.event:before{content:"♥";position:absolute;left:3px;color:#ff9ebd;font-size:18px}
+.event p{font-size:14px}
+/* cake */
+.cake-area{height:210px;width:230px;position:relative;margin:36px auto;cursor:pointer}
+.cake{width:190px;height:100px;position:absolute;bottom:15px;left:20px;border-radius:15px;background:#d55c83;box-shadow:inset 0 -15px #913251,0 10px 30px #0008}
+.cake:before{content:"";position:absolute;left:0;width:100%;height:35px;top:-15px;border-radius:50%;background:#ffd5e2}
+.cake:after{content:"♥  ♥  ♥";color:#9b3158;position:absolute;top:37px;left:0;width:100%;text-align:center;font-size:19px;white-space:pre}
+.candle{position:absolute;bottom:115px;height:42px;width:9px;z-index:2;background:repeating-linear-gradient(45deg,#fff 0 5px,#ff94b5 5px 10px)}
+.candle:nth-child(1){left:78px}.candle:nth-child(2){left:110px}.candle:nth-child(3){left:142px}
+.flame{position:absolute;top:-19px;height:17px;width:10px;background:#ffd26b;border-radius:50%;box-shadow:0 0 18px #ffc45a;animation:fl .4s infinite alternate;transition:opacity .6s}
+.out .flame{opacity:0;animation:none}
+.smoke{position:absolute;top:-22px;left:2px;width:4px;height:4px;border-radius:50%;background:#ffffff88;opacity:0}
+.out .smoke{animation:sm 2.5s ease-out}
+@keyframes fl{to{transform:scale(.7)}}
+@keyframes sm{0%{opacity:.8;transform:translateY(0)}100%{opacity:0;transform:translateY(-60px) scale(5)}}
+/* memories */
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(120px,1fr));gap:14px;max-width:650px;width:100%;margin:22px auto}
+.memory{background:#5c1936;border:1px solid #f9a5c344;padding:26px 12px;border-radius:18px;color:#fff;min-height:100px;transition:.3s;font-size:13px}
+.memory:hover,.memory.on{background:#8c2851;transform:scale(1.03)}
+#mm{min-height:130px;display:flex;align-items:center;justify-content:center}
+/* letter */
+.envelope{width:210px;height:145px;background:#e9a6bc;color:#641d3b;font-size:40px;display:flex;align-items:center;justify-content:center;margin:30px auto;border-radius:5px;cursor:pointer;position:relative;box-shadow:0 0 30px #ff9ebd33;animation:hb 2s infinite}
+.envelope:before{content:"";position:absolute;inset:0;border-left:105px solid transparent;border-right:105px solid transparent;border-top:85px solid #ffd3e1;transition:.7s;transform-origin:top}
+.envelope.open{animation:none}.envelope.open:before{transform:rotateX(180deg)}
+.letter{text-align:left}
+.letter p{max-width:none;margin:16px 0}
+.letter h2{text-align:center}
+/* constellation */
+#sky{width:min(340px,92vw);height:auto;margin:10px auto}
+#sky .pt{fill:#ffd6e3;cursor:pointer;opacity:.5}
+#sky .pt.next{opacity:1;animation:pulse 1.2s infinite alternate;filter:drop-shadow(0 0 6px #ff9ebd)}
+#sky .pt.done{opacity:1;fill:#ff80ae}
+@keyframes pulse{to{r:9}}
+#skyText{min-height:70px;font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--soft);font-style:italic}
+/* fx */
+.floating{position:fixed;bottom:-40px;z-index:5;pointer-events:none;animation:up 7s linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.pop{position:fixed;z-index:60;pointer-events:none;animation:pp 1s ease-out forwards}
+@keyframes pp{to{transform:translate(var(--x),-70px) scale(.4);opacity:0}}
+footer{padding:35px;color:#e5a5bc;font-family:'Cormorant Garamond',serif;font-size:20px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+
+<div id="gate">
+  <div class="heart">🤍</div>
+  <p class="sub" style="margin-top:20px">Before you begin</p>
+  <h2>Mimi, take a deep breath.</h2>
+  <p>This was made only for you. Find a quiet corner, put your headphones on, and let yourself feel everything slowly.</p>
+  <button class="btn" onclick="enter()">I’M READY ♡</button>
+</div>
+
+<nav>
+  <button onclick="go('home')">HOME</button>
+  <button onclick="go('cakeSection')">CAKE</button>
+  
+  <button onclick="go('memories')">LITTLE THINGS</button>
+  <button onclick="go('letterSection')">MY LETTER</button>
+  <button onclick="go('skySection')">OUR STARS</button>
+  <button onclick="go('ending')">FOREVER ♡</button>
+  <button onclick="toggleMusic()" id="musicButton">♫ MUSIC OFF</button>
+</nav>
+
+<section id="home" class="active">
+  <div class="heart">❤️</div>
+  <p class="sub">A universe made just for you</p>
+  <h1 class="glow">Happy Birthday,<br>Mimi.</h1>
+  <p class="small">If I could give you one thing today, it would be the ability to see yourself through my eyes.</p>
+  <p>Maybe then you would understand just how special you are to me.</p>
+  <button class="btn" onclick="go('cakeSection')">ENTER YOUR SURPRISE ♡</button>
+</section>
+
+<section id="cakeSection">
+  <p class="sub">Today is all about you</p>
+  <h2>Make A Wish, Mimi 🎂</h2>
+  <p>Three little candles for a person who deserves a thousand beautiful things.<br>Close your eyes, make a wish with your whole heart, then tap the cake.</p>
+  <div class="cake-area" id="cake" onclick="blowCake()">
+    <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+    <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+    <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+    <div class="cake"></div>
+  </div>
+  <h3 id="cakeText">Your birthday wish awaits ✨</h3>
+  <p class="small" id="cakeSmall">I hope every beautiful thing finds its way to you.</p>
+  <button class="btn" onclick="go('memories')">OPEN MY HEARTS →</button>
+</section>
+
+
+
+<section id="memories">
+  <p class="sub">Little things, endless love</p>
+  <h2>Open Me When…</h2>
+  <p>Tap a heart, Mimi. Each one holds something I wish I could whisper to you every single day.</p>
+  <div class="mgrid" id="mg"></div>
+  <div class="card" id="mm"><p>Choose a little heart, my love. ❤️</p></div>
+  <button class="btn" onclick="go('letterSection')">NOW, READ MY LETTER 💌</button>
+</section>
+
+<section id="letterSection">
+  <p class="sub">The words I wish I could put in your hands</p>
+  <h2>A Letter For My Mimi 💌</h2>
+  <p>I have so much to say to you. So take your time. Every word is meant for you.</p>
+  <div class="envelope" id="envelope" onclick="openLetter()">♥</div>
+  <p class="small" id="tap">Tap the envelope to open your letter.</p>
+  <div class="card letter hidden" id="letter"></div>
+  <button class="btn" onclick="go('skySection')">ONE MORE THING, MIMI… ♡</button>
+</section>
+
+<section id="skySection">
+  <p class="sub">Every love story has a sky</p>
+  <h2>Our Constellation</h2>
+  <p>Tap the glowing star, one by one, and follow the light.</p>
+  <svg id="sky" viewBox="0 0 300 280" aria-label="Constellation shaped like a heart"></svg>
+  <div id="skyText">&nbsp;</div>
+  <button class="btn" onclick="go('reasons')">ONE MORE THING ♡</button>
+</section>
+
+<section id="reasons">
+  <p class="sub">Because you deserve to hear them</p>
+  <h2>Reasons I Love You</h2>
+  <p>There are too many to count, so pull them one at a time.</p>
+  <div class="card" style="min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center">
+    <p id="reasonText" style="font-family:'Cormorant Garamond',serif;font-size:26px;font-style:italic;color:#ffe3ec;line-height:1.5">Tap the jar ♡</p>
+    <p id="reasonCount" class="small" style="margin:10px 0 0"></p>
+  </div>
+  <div class="heart" style="cursor:pointer;font-size:70px" onclick="pullReason()">🫙</div>
+  <button class="btn" id="toPromises" onclick="go('promises')">MY PROMISES TO YOU ♡</button>
+</section>
+
+<section id="promises">
+  <p class="sub">From your wife, for the year ahead</p>
+  <h2>My Promises, Mimi</h2>
+  <div class="card" style="text-align:left" id="prom"></div>
+  <button class="btn" onclick="go('question')">ONE LITTLE QUESTION ♡</button>
+</section>
+
+<section id="question">
+  <p class="sub">Be honest</p>
+  <h2>Mimi… do you know how much I love you?</h2>
+  <div style="position:relative;height:120px;width:min(320px,90vw)">
+    <button class="btn" id="yesBtn" style="position:absolute;left:0;top:30px" onclick="yes()">MORE THAN ANYTHING</button>
+    <button class="btn" id="noBtn" style="position:absolute;right:0;top:30px" onpointerenter="dodge()" onpointerdown="dodge()">NOT SURE</button>
+  </div>
+  <p id="qAns" class="small" style="min-height:60px;font-size:18px"></p>
+  <button class="btn hidden" id="qNext" onclick="go('ending')">THE LAST PAGE ♡</button>
+</section>
+
+<section id="ending">
+  <div class="heart">💗</div>
+  <p class="sub">And this is my favourite part</p>
+  <h1 class="glow">If I Could Choose…</h1>
+  <div class="card rv">
+    <h2>I’d Still Find You.</h2>
+    <p>In another place, another time, another version of this world, I hope our paths would still cross.<br><br>Maybe we’d meet in a different way. Maybe our story would have different chapters. But I hope there would still be a moment when I look at you and realise that somehow, you’re someone I want in my life.<br><br>Because meeting you is one of those things I will always be grateful for.</p>
+    <br>
+    <h2 class="glow">Happy Birthday, Mimi.</h2>
+    <p>My husband. My favourite boy. My favourite chapter. My favourite person.<br><br>It is the greatest honour of my life to be your wife.<br><br>Here’s to your dreams, your happiness, your future, and all the memories we haven’t made yet.<br><br><strong style="color:#ffabc5">Today, tomorrow and in every chapter that comes after this. ❤️</strong></p>
+  </div>
+  <h2 style="font-size:30px">I love you. ♡</h2>
+  <button class="btn" onclick="go('home')">READ IT ALL AGAIN ↻</button>
+</section>
+
+<footer>A little universe, created for Mimi. With all my love. ♡</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+// stars
+for(let i=0;i<140;i++){const s=document.createElement("div");s.className="star";s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";s.style.animationDelay=Math.random()*4+"s";$("stars").appendChild(s)}
+function go(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("active",s.id===id));window.scrollTo({top:0,behavior:"instant"})}
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.25});
+function watch(el){io.observe(el)}
+document.querySelectorAll(".rv").forEach(watch);
+
+// timeline
+const chapters=[
+["01. The Beginning","We were just two people getting to know each other. Little conversations slowly became something I looked forward to. I didn’t know how important you would become, but somehow my heart recognised you in the middle of ordinary days."],
+["02. The Chapter That Hurt","Then came a chapter neither of us would choose to relive. I was the one who walked away, and I know that goodbye carried feelings neither of us could simply switch off. There was hurt, confusion, and missing each other. But even that became part of the story we share today."],
+["03. Unexpectedly, University","Life has its own ways of bringing people back into the same place. Out of all the possible places and moments, there we were, seeing each other again. Something that once felt like the end became the beginning of another chapter."],
+["04. Falling In Love Again","It wasn’t about pretending the past never happened. It was about another chance to understand each other and appreciate what we had. And I’m so grateful for the chance to love you again."],
+["05. The Chapter We’re Living Now","Still learning, still growing, still creating memories. I don’t know every detail of the future, but I hope it holds more birthdays, more laughs, more adventures, and more reasons to be grateful."]];
+
+
+// cake
+let cakeDone=false;
+function blowCake(){
+  if(cakeDone)return;cakeDone=true;
+  $("cake").classList.add("out");
+  setTimeout(()=>{
+    $("cakeText").textContent="Whatever you wished for, I’m wishing it with you. ❤️";
+    $("cakeSmall").textContent="Happy Birthday, Mimi. May every beautiful wish come true.";
+    for(let i=0;i<24;i++)setTimeout(floatHeart,i*90);
+  },700);
+}
+
+// memories
+const mem=[
+["❤️","When you doubt yourself","Never underestimate yourself, Mimi. I hope you see the amazing person I see when I look at you. You are capable of so much more than you realise."],
+["💗","On your difficult days","You don’t need to pretend to be okay all the time. You deserve patience, kindness and understanding too. And on those days, I’m right here."],
+["🌷","When you chase your dreams","Chase every single one, even the ones that seem impossible right now. I want to watch you achieve things that make you incredibly proud."],
+["✨","When you forget your worth","You are so much more than your achievements, your mistakes, or what anyone thinks of you. Your worth was never something you had to earn."],
+["🥹","When you miss me","Even when we’re busy with our own days, know that someone thinks about you, misses you, and wishes you happiness. Close your eyes. I’m there."],
+["♾️","When you think about us","Think of our ordinary days: the little jokes, the quiet evenings, the way home feels like you. That is everything I ever wanted."]];
+let typer;
+mem.forEach((m,i)=>{const b=document.createElement("button");b.className="memory";b.innerHTML=m[0]+"<br>"+m[1];b.onclick=()=>{document.querySelectorAll(".memory").forEach(x=>x.classList.remove("on"));b.classList.add("on");type(m[2])};$("mg").appendChild(b)});
+function type(t){clearInterval(typer);const p=document.createElement("p");$("mm").replaceChildren(p);let n=0;typer=setInterval(()=>{p.textContent=t.slice(0,++n);if(n>=t.length)clearInterval(typer)},28)}
+
+// letter
+const L=["Happy birthday, my love. ❤️",
+"I wish I could sit beside you while you read this, just so I could see your face and tell you everything I’m trying to put into these words. Because honestly, Mimi, I don’t think a simple birthday wish could ever be enough for someone who means as much to me as you do.",
+"Today is the day the world got you, and I feel incredibly lucky that somewhere along the way, our paths crossed. Out of all the people I could have met, somehow life brought me to you. I never want to take that for granted.",
+"Sometimes I think about our story. Not just the happy parts, but everything. The beginning, the moments when things became difficult, and the time we went our separate ways. I know I was the one who chose to walk away, and I know it wasn’t easy for either of us.",
+"I can’t go back and rewrite those moments. I can’t erase the things that hurt. But I can be honest about how much our journey means to me now. Sometimes life teaches us through moments we never wanted, and sometimes, after everything, it gives us another chance to see someone in a completely different light.",
+"And then there was university. Who would have thought we’d cross paths again? A place that was supposed to be about classes and assignments became part of our story too. Seeing you again, getting close again, and slowly finding our way back to each other is something I will always hold close to my heart.",
+"I love that we got another beginning. Not because the past disappeared, but because we chose to create new memories instead of letting our story end at its hardest chapter.",
+"Mimi, I hope you know how much I believe in you. I hope you never make yourself feel small because of a difficult day, a mistake, or a disappointment. You have so many dreams to chase, and so many beautiful versions of yourself you haven’t even met yet.",
+"I want you to be proud of yourself. I want you to have peaceful mornings, nights where you sleep without worries, opportunities that excite you, and a happiness that doesn’t disappear when life gets hard.",
+"I wish I could take away every worry that makes your heart heavy. You don’t have to be perfect. You don’t have to have everything figured out. You just have to keep being yourself, and keep believing that beautiful things are still waiting for you.",
+"If there’s one thing I hope you understand from this letter, it’s that you are not just another person in my life. You are my husband, my safe place, and part of my everyday thoughts. Someone I want to share little updates with. Someone I want to laugh with over the most ridiculous things.",
+"I don’t need our future to look like a movie. I want the ordinary things too. Random conversations, silly jokes, little disagreements we learn to handle, and the simple fact that we get to be part of each other’s lives.",
+"I hope we never stop choosing understanding. I hope we never stop communicating. I hope we protect what we have without forgetting to appreciate it. I want us to be a place where both of us feel safe, heard, respected and loved.",
+"If I could give you anything today, it would be a glimpse of your future, so you could see every dream coming true, every reason you’ll have to smile, and every moment that will make you proud of who you’ve become.",
+"And maybe, somewhere in that future, you’ll find me beside you, celebrating another birthday, teasing you, making you smile, and reminding you that you’re still my favourite person.",
+"Thank you for being Mimi. Thank you for being someone I get to love. Thank you for letting me be your wife, for choosing me, and for being part of my story in a way no birthday gift could ever explain.",
+"So please, my love, keep smiling. Always. On the easy days and the heavy ones, because your smile is my favourite place to come home to. Make a wish so big that even you are surprised when it comes true. I hope this year is gentle with your heart, generous with your dreams, and full of moments that make you feel genuinely, beautifully happy. And I promise to be right beside you for every one of them, as your wife.",
+"I don’t know how many pages our story has left, but I know I want to keep making memories worth writing about."];
+let opened=false;
+function openLetter(){
+  if(opened)return;opened=true;
+  $("envelope").classList.add("open");$("tap").classList.add("hidden");
+  setTimeout(()=>{
+    const c=$("letter");c.classList.remove("hidden");
+    c.innerHTML="<h2>To My Mimi,</h2>";
+    L.filter((_,k)=>k<3||k>6).forEach(t=>{const p=document.createElement("p");p.className="rv";p.textContent=t;c.appendChild(p);watch(p)});
+    const e=document.createElement("p");e.className="rv";e.style.cssText="text-align:center;color:#ffabc5;font-size:22px;font-family:'Cormorant Garamond',serif";e.textContent="I love you, Mimi. More than this little website could ever explain. ❤️";c.appendChild(e);watch(e);
+    const s=document.createElement("h2");s.className="rv";s.style.cssText="text-align:right;font-size:32px";s.textContent="Forever your wife. ♡";c.appendChild(s);watch(s);
+    c.scrollIntoView({behavior:"smooth"});
+  },600);
+}
+
+// constellation
+const P=[[150,250,"Your laugh"],[62,172,"Your kindness"],[32,100,"Your patience with me"],[68,52,"The way you believe in people"],[115,55,"Your dreams"],[150,100,"Your strength"],[185,55,"Our silly jokes"],[232,52,"Our quiet evenings"],[268,100,"Our future"],[238,172,"Always"]];
+const sky=$("sky"),NS="http://www.w3.org/2000/svg";let step=0;
+const line=document.createElementNS(NS,"polyline");line.setAttribute("fill","none");line.setAttribute("stroke","#ff9ebd");line.setAttribute("stroke-width","1.5");sky.appendChild(line);
+const dots=P.map((p,i)=>{const c=document.createElementNS(NS,"circle");c.setAttribute("cx",p[0]);c.setAttribute("cy",p[1]);c.setAttribute("r",6);c.setAttribute("class","pt"+(i?"":" next"));c.onclick=()=>tapStar(i);sky.appendChild(c);return c});
+function tapStar(i){
+  if(i!==step)return;
+  dots[i].classList.remove("next");dots[i].classList.add("done");
+  step++;
+  line.setAttribute("points",P.slice(0,step).map(p=>p[0]+","+p[1]).join(" ")+(step===P.length?" "+P[0][0]+","+P[0][1]:""));
+  if(step<P.length){dots[step].classList.add("next");$("skyText").textContent=P[i][2]}
+  else{$("skyText").textContent="Every star led back to you. ♡";line.setAttribute("fill","#ff80ae22");for(let k=0;k<20;k++)setTimeout(floatHeart,k*120)}
+}
+
+// reasons
+const R=["You make ordinary days feel like home.","You make me feel chosen, every single day.","The way you believe in people, even when they doubt themselves.","You make me laugh at the most ridiculous things.","You’re gentle with my heart, even when I’m not easy to love.","You work so hard, and I’m prouder of you than you know.","Because with you, I feel safe, heard and respected.","The little updates you share, because I want every single one.","You’re my favourite person to be quiet with.","You choose understanding, again and again.","Because you’re my husband, and I still can’t believe how lucky that is.","Because it’s you. It was always going to be you."];
+let rq=[],rn=0;
+function pullReason(){
+  if(!rq.length&&rn===0)rq=R.slice().sort(()=>Math.random()-.5);
+  if(!rq.length){$("reasonText").textContent="And a thousand more I haven’t found words for yet. ♡";return}
+  $("reasonText").textContent=rq.pop();rn++;$("reasonCount").textContent="Reason "+rn+" of "+R.length;
+  for(let k=0;k<4;k++)setTimeout(floatHeart,k*120);
+}
+// promises
+["I promise to choose understanding, even when it’s hard.","I promise to always talk to you, honestly and gently, about everything.","I promise to celebrate every win of yours like it’s my own.","I promise to be your soft place on the heavy days.","I promise to keep laughing with you over the silliest things.","I promise to love you today, tomorrow, and in every chapter after this."].forEach(t=>{const p=document.createElement("p");p.className="rv";p.style.cssText="max-width:none;margin:12px 0";p.textContent="♡ "+t;$("prom").appendChild(p);watch(p)});
+// question
+function dodge(){const b=$("noBtn");b.style.right="auto";b.style.left=Math.random()*55+"%";b.style.top=(Math.random()*70)+"px"}
+function yes(){$("qAns").textContent="Correct. And I’ll keep proving it for the rest of our lives. ❤️";$("qNext").classList.remove("hidden");$("noBtn").classList.add("hidden");for(let k=0;k<25;k++)setTimeout(floatHeart,k*90)}
+// effects
+function floatHeart(){
+  if(document.hidden)return;
+  const h=document.createElement("div");h.className="floating";
+  h.textContent=["❤️","💕","💗","♡","✨"][Math.floor(Math.random()*5)];
+  h.style.left=Math.random()*100+"%";h.style.fontSize=(15+Math.random()*22)+"px";
+  document.body.appendChild(h);setTimeout(()=>h.remove(),7000);
+}
+setInterval(floatHeart,1400);
+document.addEventListener("pointerdown",e=>{
+  const h=document.createElement("div");h.className="pop";h.textContent="♥";
+  h.style.cssText+=`left:${e.clientX-8}px;top:${e.clientY-8}px;color:#ff9ebd;--x:${(Math.random()-.5)*60}px`;
+  document.body.appendChild(h);setTimeout(()=>h.remove(),1000);
+});
+
+// music: soft pad + gentle bell melody
+let ctx,master,playing=false,timer,bar=0;
+const chords=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];
+const melody=[[659.25,783.99,659.25],[523.25,659.25,523.25],[523.25,698.46,523.25],[587.33,783.99,587.33]];
+function tone(f,t,d,v,type){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(1,d/3));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.1)}
+function playBar(){
+  if(!playing)return;const t=ctx.currentTime,i=bar++%4;
+  chords[i].forEach((f,k)=>{tone(f,t,4.2,k?.012:.025,"sine");tone(f*1.004,t,4.2,.006,"triangle")});
+  melody[i].forEach((f,k)=>tone(f,t+.6+k*1.1,2.2,.018,"sine"));
+}
+async function toggleMusic(){
+  if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.8;master.connect(ctx.destination)}
+  if(ctx.state==="suspended")await ctx.resume();
+  playing=!playing;
+  if(playing){master.gain.setTargetAtTime(.8,ctx.currentTime,.1);playBar();timer=setInterval(playBar,4000)}
+  else{clearInterval(timer);master.gain.setTargetAtTime(0,ctx.currentTime,.1)}
+  $("musicButton").textContent=playing?"♫ MUSIC ON":"♫ MUSIC OFF";
+}
+function enter(){$("gate").classList.add("off");document.body.classList.remove("lock");if(!playing)toggleMusic().catch(()=>{})}
+document.body.classList.add("lock");
+</script>
+</body>
+</html>
